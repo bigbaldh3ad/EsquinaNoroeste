@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resultado Transporte</title>
+</head>
+<body>
+    <h1>Resultado del Problema de Transporte</h1>
+
+    {% if resultado %}
+        <p><b>{{ resultado }}</b></p>
+    {% endif %}
+
+    {% if tabla %}
+        <h2>Asignaciones (Matriz)</h2>
+        {{ tabla|safe }}
+    {% endif %}
+
+    {% if grafica %}
+        <h2>Diagrama de Nodos (Flujos)</h2>
+        <img src="data:image/png;base64,{{ grafica }}" alt="Diagrama de transporte" />
+    {% endif %}
+
+    <a href="/transporte/">Volver al Formulario</a>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Método de Transporte</title>
+</head>
+<body>
+<h1>Método de la Esquina Noroeste</h1>
+
+{% if step == 1 %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="step" value="1">
+        <button type="submit">Siguiente</button>
+    </form>
+
+{% elif step == 2 %}
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="step" value="2">
+        <input type="hidden" name="origenes" value="{{ origenes }}">
+        <input type="hidden" name="destinos" value="{{ destinos }}">
+
+        <h3>Costos</h3>
+        <table border="1">
+        {% for i in origenes_list %}
+            <tr>
+            {% for j in destinos_list %}
+                <td>
+                    <input type="number" name="costo_{{i}}[]" value="0" required>
+                </td>
+            {% endfor %}
+            </tr>
+        {% endfor %}
+        </table>
+
+        <h3>Oferta</h3>
+        {% for i in origenes_list %}
+            <input type="number" name="oferta[]" value="0" required>
+        {% endfor %}
+
+        <h3>Demanda</h3>
+        {% for j in destinos_list %}
+            <input type="number" name="demanda[]" value="0" required>
+        {% endfor %}
+
+        <br><br>
+        <button type="submit">Calcular</button>
+    </form>
+{% endif %}
+
+<a href="/">Volver</a>
+</body>
+</html>
